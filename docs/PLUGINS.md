@@ -1,6 +1,6 @@
 # JunctionBox — Optional Plugins
 
-**Pro plugins:** Ring Security, Home Control, iMessage Chat, iCloud Mail Cleanup, Slack Desktop, Kubernetes, DeviceLab, Video Studio, Book Studio, Comic Studio and Historical Intelligence are part of JunctionBox Pro. Every install gets a 7-day trial of them; after it they need a Pro license (the other plugins stay free).
+**Pro plugins:** Ring Security, Home Control, iMessage Chat, iCloud Mail Cleanup, Slack Desktop, Kubernetes, DeviceLab, Video Studio, Workflows, Book Studio, Comic Studio and Historical Intelligence are part of JunctionBox Pro. Every install gets a 7-day trial of them; after it they need a Pro license (the other plugins stay free).
 
 These are optional add-ons, not part of the base install. Each one is a separate `.zip` attached to this release. To install one: **Settings → Plugins → Browse for plugin ZIP**, pick the file you downloaded, then restart JunctionBox.
 
@@ -92,7 +92,11 @@ A deterministic (no AI) book-writing and publishing tool — the book is exactly
 
 Text-to-video generation: a fast tier with no identity support, and a slower, higher-quality tier. Identity-preserving generation trains a dedicated likeness from your own uploaded reference photos. Movies stitch several shots into one clip.
 
-**Movie Maker** (a tab in Video Studio) makes a whole movie from many short shots, because the video engine makes about five seconds at a time. Describe the movie and one of your own agents plans a storyboard (scenes, shots, narration) for you to edit and approve; each shot is made through the same queue as Quick Generate as a *take* you can watch, approve, reject or redo; narration is read by a voice that runs on your own computer, timed to the pictures, with subtitles; your own clips, pictures and music can be added; and the finished movie is assembled with ffmpeg, checked, and exported as an MP4 that plays on your Roku and Google TV. A shot can continue from the last picture of the one before it. The Smart TV Launcher's Video Studio screen has a Movie Maker section to review shots and export from the couch (PIN required for anything that starts work).
+**Movie Maker** (a tab in Video Studio) makes a whole movie from many short shots, because the video engine makes about five seconds at a time. Describe the movie and one of your own agents plans a storyboard (scenes, shots, narration) for you to edit and approve; each shot is made through the same queue as Quick Generate as a *take* you can watch, approve, reject or redo; narration is read by a voice that runs on your own computer, timed to the pictures, with subtitles; your own clips, pictures and music can be added; and the finished movie is assembled with ffmpeg, checked, and exported as an MP4 that plays on your Roku and Google TV. A shot can continue from the last picture of the one before it. The **What will it cost?** card estimates the video memory, the model swaps and the time a movie needs on your computer before you start it, and learns from your own runs. The Smart TV Launcher's Video Studio screen has a Movie Maker section to review shots and export from the couch (PIN required for anything that starts work).
+
+## Workflows
+
+One-click recipes. It looks at each of your computers (graphics card memory, memory, processor), puts each in a tier (processor only, medium, or big card), and **Auto-assign roles** records the result. A recipe is a small JSON file that names the roles it needs and the agents or film pipeline to set up on them; three starters are included (Story-to-TV Movie, Code and Repo Auditor Team, Low-Hardware Guarded Assistant). **Deploy** checks that every role fits and then creates the agents, or changes nothing if one does not fit. Windows computers are read over SSH (with nvidia-smi for the card size). **Workflows is a Pro feature:** included in the 7-day trial, and needs JunctionBox Pro after that.
 
 ## Print Studio
 
