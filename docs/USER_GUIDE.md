@@ -50,7 +50,7 @@ JunctionBox runs natively on 64-bit Windows (built for Windows 10, 11 and Server
 
 ## Core concepts
 
-- **Provider**: a way of running a model — a cloud API (Anthropic, OpenAI, xAI/Grok), a local CLI subscription login (Claude Code, Codex, Grok), or Ollama (local or remote). You configure providers once; you then choose which one each agent uses when you set it up.
+- **Provider**: a way of running a model — a cloud API (Anthropic, OpenAI, xAI/Grok, Google Gemini), a local CLI subscription login (Claude Code, Codex, Grok), or Ollama (local or remote). You configure providers once; you then choose which one each agent uses when you set it up.
 - **Agent**: a named configuration — which provider/model, a system prompt, a permission profile, optional sandboxing/working directory, and a pile of optional toggles (memory, identity, delegation). You can have as many agent *configurations* as you like; the Free/Pro tier only limits how many can be **active** (enabled) at once.
 - **Run**: one execution of an agent against a prompt. Runs are durable — queued in the database and executed by the background daemon (`junctionboxd`), so they survive a browser refresh or even a restart of the web server.
 - **Team**: a group of agents that can discover and delegate to each other. Outside a shared team, agents don't know about each other at all — this is the only thing that limits agent-to-agent delegation; it has no effect on you running an agent directly.
@@ -60,7 +60,9 @@ JunctionBox runs natively on 64-bit Windows (built for Windows 10, 11 and Server
 Settings isn't where providers live — go to **Models** in the sidebar.
 
 - **Local CLI logins** (Claude Code, Codex, Grok): if you're already logged into one of these tools on this machine, JunctionBox detects it automatically — nothing to configure. Click **Test** to confirm.
-- **Cloud APIs** (Anthropic, OpenAI, xAI): paste an API key and save. JunctionBox stores it encrypted and only uses it for your own agent runs.
+- **Cloud APIs** (Anthropic, OpenAI, xAI, Gemini): paste an API key and save. JunctionBox stores it encrypted and only uses it for your own agent runs.
+- **Gemini (free tier):** Google's Gemini models can be used at no cost with a free key. Make one at aistudio.google.com/apikey (sign in with a Google account; no card is needed), then open Models, Gemini API (Google), Configure, paste the key and press Test. JunctionBox asks Google which models your key can use and lists them when you create an agent. A Gemini agent can use tools, delegate to other agents and read pictures, the same as your other agents. The free tier has daily and per-minute limits that Google sets and changes, and Google may use what is sent on the free tier to improve its products, so keep private material out of free-tier agents.
+- **Gemini command line agent:** with Google's Gemini CLI installed (`npm install -g @google/gemini-cli`), Models shows a Gemini (local CLI) row that works with the same Gemini API key as above, so there is nothing to log in to. Create an agent that uses it and it can read and change files and run commands in its working directory, like the other command line agents; the agent's safety profile sets how much it may do without asking (restricted is read-only, workspace may edit files, unrestricted may do everything). It uses the CLI's own tools, so it does not get JunctionBox's other tools or delegation, and it cannot run on a Box yet. Google stopped giving free individual Google logins to the Gemini CLI on June 18, 2026, which is why it uses the API key.
 - **Ollama**: point JunctionBox at your Ollama server (defaults to `http://localhost:11434`); works with a remote Ollama server too, with an optional auth key.
 
 Only providers JunctionBox considers "configured" show up when you go to create an agent.
@@ -87,7 +89,7 @@ Only providers JunctionBox considers "configured" show up when you go to create 
 
 **Advanced** (bottom of the Local AI screen):
 
-- **Local-only mode.** When on, an agent that would use a cloud service (Anthropic, OpenAI, xAI, the Claude, Codex or Grok command line tools, or an Ollama cloud model) refuses to run and tells you why, instead of sending anything out. Local models keep working. It governs where the *model* runs: web search, fetch and other tools still follow each agent's own permissions.
+- **Local-only mode.** When on, an agent that would use a cloud service (Anthropic, OpenAI, xAI, Gemini, the Claude, Codex or Grok command line tools, or an Ollama cloud model) refuses to run and tells you why, instead of sending anything out. Local models keep working. It governs where the *model* runs: web search, fetch and other tools still follow each agent's own permissions.
 - **Preferred runtime** (automatic, graphics card only, processor only), **context length**, **unload an idle model after N minutes**, and the longest answer in a test.
 
 **Uninstalling.** Uninstall deletes a model JunctionBox installed. A model you already had in Ollama is never deleted from here, only forgotten.
@@ -129,9 +131,11 @@ The **Chats** page is the main way you interact with agents.
 
 ## Delegation and Teams
 
-Anthropic, Ollama, and Claude CLI agents can **delegate** a sub-task to another agent directly inside their own conversation, without you doing anything — this is what makes multi-agent workflows possible.
+Anthropic, Ollama, Claude CLI, Codex CLI, Gemini (API and command line) and local-model agents can **delegate** a sub-task to another agent directly inside their own conversation, without you doing anything — this is what makes multi-agent workflows possible.
 
 - An agent can only see and delegate to agents it shares a **Team** with. Put two agents on the same team to let them collaborate; leave an agent off every team (or give it an empty-roster team) to keep it isolated.
+- A team does nothing by itself: it only says who can see whom.  To put a team to work, open the **Teams** page, press **Run this team**, pick the agent that leads, and say what the team should do.  The lead starts, hands pieces of the work to its teammates one after another, and keeps shared notes in the working folder.  Give each agent a clear description (what it is good at), because the lead uses those to choose who gets which job.
+- If a delegated agent stops while it is working (for example, the server restarts), its task is marked failed after a short while so nothing is left waiting on it.
 - Delegation depth is capped at 3 levels to prevent runaway chains.
 - Watch delegation happen live on the **Orchestrator** page — a graph of the originating agent, each delegated task, and its status.
 - The Teams page also has a convenience "apply to team" action to flip the operating-context/plugin-creation-context toggles for every member at once.
