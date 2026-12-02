@@ -386,6 +386,16 @@ When a TV's launcher has been idle for a while, the TV turns into **a framed pai
 - The frame uses the TV's screen the whole time it is up. It is meant for living spaces; leave it off where a TV runs for long periods unwatched if you worry about panel wear.
 - Pictures are kept in `~/.roku-launcher/frame/` (a few tens of MB).
 
+### Christmas fireplace (a second thing the frame can show)
+
+On card 11, **What it shows** can be set to **Christmas fireplace** (for every TV, or for one TV in its own row). Instead of a painting, an idle TV shows **a Christmas room with a fire going**, as one long looping video: four rooms (a stone-fireplace living room with stockings and a tree, a candlelit parlor with a nativity scene on the mantel, a log cabin with snow at the window, a family room with presents under the tree) and a close-up of a fire outdoors in the snow. The fire, the candles, the tree lights and the falling snow move, and the scenes dissolve into each other with no seam where it starts over.
+
+**Sound.** Six carols play one after another and then begin again, with a quiet real fireplace crackle underneath the whole time: **Silent Night, Joy to the World, O Come All Ye Faithful, Hark! The Herald Angels Sing, The First Noel and O Holy Night**. The recordings are by the United States Air Force Band and the United States Marine Band, which are US government works in the public domain; the fire is a public-domain field recording (Radio Aporee). Any button on the remote closes it, as with the paintings.
+
+**TVs stay in step.** Every TV that shows the fireplace is held to the same moment in the video by one shared clock on the computer running JunctionBox, so the same room and the same carol are on in every room of the house, however long ago each TV started. A TV that is more than about half a second out (a slow start, buffering) jumps back to the clock within about 10 seconds, and a TV that turns it on later starts at the same place the others are, not at the beginning.
+
+**Where it lives.** The video is made once, on a computer with a graphics card, and kept in `~/.roku-launcher/frame/fireplace/hearth.mp4` with `hearth.json` (length, scenes, songs and credits). Until that file is there, TVs keep showing paintings, even if Christmas fireplace is chosen. The bridge streams it to the TV with Range requests (`/frame/fire/<signed>/hearth.mp4`). **Roku:** the frame screen plays it in a full-screen video node and starts it again when it ends. **Google TV:** a looping `<video>` element.
+
 ## Music (card 12)
 
 The **Music** tile (on the JunctionBox screen, after Books) plays music on the TV, from four places, all browsed as simple lists:
