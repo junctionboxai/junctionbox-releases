@@ -47,10 +47,11 @@ Roku support is the most mature. Google TV and Fire TV are newer (the games ther
 
 ## Plugins
 
-JunctionBox is built to be extended. A plugin is a small package with its own sidebar page, its own backend and, if it wants, tools your agents can call. Install one from **Settings → Plugins → Browse for plugin ZIP**; each is attached to the [latest release](../../releases/latest). There is no marketplace or review step, and the **Plugin Builder** will scaffold a correctly structured package for you to fill in. The format is in [`docs/JUNCTIONBOX_PLUGIN_CONTEXT.md`](docs/JUNCTIONBOX_PLUGIN_CONTEXT.md). The 25 plugins available today:
+JunctionBox is built to be extended. A plugin is a small package with its own sidebar page, its own backend and, if it wants, tools your agents can call. Install one from **Settings → Plugins → Browse for plugin ZIP**; each is attached to the [latest release](../../releases/latest). There is no marketplace or review step, and the **Plugin Builder** will scaffold a correctly structured package for you to fill in. The format is in [`docs/JUNCTIONBOX_PLUGIN_CONTEXT.md`](docs/JUNCTIONBOX_PLUGIN_CONTEXT.md). This release includes 29 optional plugins.
 
 **Home and TV**
 - **Smart TV Launcher**: the Roku, Google TV and Fire TV home screen above.
+- **LG Appliances** monitors supported ThinQ refrigerators and washers and sends alerts to your phone or TV.
 - **Home Control**: lights, plugs and air conditioning across protocols, with rooms, groups and schedules.
 - **Ring Security**: your Ring doorbells and cameras, with live view, snapshots, event history and recordings. On the TV, a live view has eight picture filters you cycle with Play/Pause: Night green, Night red, Low light, Contrast, Heat map, Edges, Motion map and Motion trails. They enhance or recolor what the camera sends and are not real infrared or thermal vision. A Pro feature, included in the 7-day trial.
 - **Pit Boss Grill**: watch and control a Pit Boss WiFi grill over your home network, no cloud account.
@@ -63,7 +64,9 @@ JunctionBox is built to be extended. A plugin is a small package with its own si
 - **Comic Studio**: comic strips with characters, panels, balloons and print-ready books.
 - **Book Studio**: write and publish books, imported from Word or PDF, exported as screen and print PDFs.
 - **Storyboard**, **Stickers**, **Age Shift**, **Time Machine** and **Image Finish**: image tools for concept art, a sticker library, apparent-age changes, "old photograph" restorations of buildings, and simple local touch-ups.
-- **Print Studio**: 3D-printable models, exact or from a photo or description.
+- **3D Print Studio** turns prompts, photos, measurements and meshes into printable STL or 3MF files. Refine a design with follow-up instructions and revisit saved versions.
+- **Game Studio** builds editable characters with clothing and props. Portrait fitting requires a [separate worker](docs/PLUGINS.md#game-studio).
+- **Object Studio** creates editable props for export as GLB models.
 
 **Research**
 - **AI Image Detector**: checks whether an image is AI-generated, and shows why.
@@ -76,6 +79,7 @@ JunctionBox is built to be extended. A plugin is a small package with its own si
 - **iCloud Mail**: review and clean up spam, subscriptions and old mail, one batch at a time.
 
 **Infrastructure and browsing**
+- **Workflows** assigns roles to your computers and sets up agent teams or film pipelines.
 - **Kubernetes**: create and manage disposable clusters on your machines.
 - **SubBrowser** and **HomeBrowser**: a real isolated browser streamed into JunctionBox, one through Tor and one persistent.
 
@@ -83,7 +87,7 @@ More detail on each is in [`docs/PLUGINS.md`](docs/PLUGINS.md).
 
 ## Download and install
 
-Download the archive for your system from the [latest release](../../releases/latest). You do not need Python, Node.js or any other runtime.
+Download the archive for your system from the [latest release](../../releases/latest). The main app includes its runtime. Some optional plugins require extra tools or services.
 
 **Linux and macOS** (download the `linux-x86_64` or `darwin-arm64` archive)
 

@@ -102,9 +102,19 @@ Text-to-video generation: a fast tier with no identity support, and a slower, hi
 
 One-click recipes. It looks at each of your computers (graphics card memory, memory, processor), puts each in a tier (processor only, medium, or big card), and **Auto-assign roles** records the result. A recipe is a small JSON file that names the roles it needs and the agents or film pipeline to set up on them; three starters are included (Story-to-TV Movie, Code and Repo Auditor Team, Low-Hardware Guarded Assistant). **Deploy** checks that every role fits and then creates the agents, or changes nothing if one does not fit. Windows computers are read over SSH (with nvidia-smi for the card size). **Workflows is a Pro feature:** included in the 7-day trial, and needs JunctionBox Pro after that.
 
-## Print Studio
+## 3D Print Studio
 
-Generates 3D-printable meshes two ways: an exact parametric path (boxes, tubes, brackets — watertight by construction) and an AI path that turns a photo or text prompt into a mesh, with automatic repair for the cases where the raw result isn't watertight.
+Install `print3d.zip` to design from measurements, text, reference images or an imported mesh. Refine a design through successive prompts, return to a saved version, and adjust the artwork, emboss height or carving depth. Export STL or 3MF with up to four filament assignments. For mug sleeves, measure the actual insert and print the test sleeve first. AI generation and resculpting require configured image and 3D services.
+
+## Object Studio
+
+Install `object-studio.zip` to create props and weapons. Save a design in your library, adjust its dimensions and export a GLB file.
+
+## Game Studio
+
+Install `game-studio.zip` to create editable characters from portraits and configure their outfits, hair and equipment. Generating new portraits requires a configured image service.
+
+Character fitting runs in a separate Python environment on the server. Under the account running JunctionBox, create a Python 3.13 virtual environment at `~/.local/share/bicentennial/game-studio/venv` and use its pip to install `mediapipe==0.10.35`, `numpy`, `scipy` and `Pillow`. Save Google's [Face Landmarker model](https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task) as `~/.local/share/bicentennial/game-studio/face.task`. Restart the service after setup.
 
 ## Slack Desktop
 
