@@ -114,7 +114,17 @@ Install `object-studio.zip` to create props and weapons. Save a design in your l
 
 Install `game-studio.zip` to create editable characters from portraits and configure their outfits, hair and equipment. Generating new portraits requires a configured image service.
 
-Character fitting runs in a separate Python environment on the server. Under the account running JunctionBox, create a Python 3.13 virtual environment at `~/.local/share/bicentennial/game-studio/venv` and use its pip to install `mediapipe==0.10.35`, `numpy`, `scipy` and `Pillow`. Save Google's [Face Landmarker model](https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task) as `~/.local/share/bicentennial/game-studio/face.task`. Restart the service after setup.
+Run `python backend/install_runtime.py` in the extracted plugin folder as the JunctionBox service user to install character fitting. You can also select an existing Python worker and landmark model. Portrait generation uses ComfyUI with FLUX.2 Klein.
+
+## Face Review
+
+Install `face-review.zip` to track faces and review video passages. Face-only scans run in the browser. Combined review sends audio and text to the configured server. Analyze & fact-check also sends a topic or short phrase to English Wikipedia. For local review, choose Custom review options and leave online search and Codex unchecked. Optional Codex review sends selected material to OpenAI.
+
+A conflict flag identifies a passage to check. It cannot establish intentional deception. Review source material and transcript accuracy before drawing conclusions. The experimental lip reader is restricted to non-commercial research. Only process footage you have permission to analyze and exclude sensitive content.
+
+## Setup for the three studios and Face Review
+
+Select **Setup** in the plugin header to check the installation and download a settings template. See `backend/SETUP.md` in each ZIP for model prerequisites, runtime installers and environment overrides. Merge required settings into the matching JSON file in the server user's `~/.junctionbox/plugin-config/` directory and restart the API. Existing configurations continue to work. Back up libraries before changing storage locations.
 
 ## Slack Desktop
 
